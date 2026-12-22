@@ -109,6 +109,22 @@ footer a{margin-right:16px}
 .guide ol,.guide ul{padding-left:24px}
 .guide li{margin-bottom:10px}
 .guide li img{margin-top:12px;border:1px solid var(--line);border-radius:10px}
+kbd{font:inherit;font-size:.9em;background:var(--surface);border:1px solid #c9d1da;border-bottom-width:3px;border-radius:5px;padding:0 7px}
+/* Drawings of Windows Settings: the amber outline is what to press. */
+.win{margin-block:12px 8px;max-width:520px;font-size:.92rem;line-height:1.5}
+.win-title{background:#e7eaef;border:1px solid #c9d1da;border-radius:8px 8px 0 0;padding:6px 14px;color:var(--muted)}
+.win-body{background:var(--surface);border:1px solid #c9d1da;border-top:0;border-radius:0 0 8px 8px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.win figcaption{color:var(--muted);margin-top:8px}
+.win .mark{outline:3px solid #d98214;outline-offset:2px}
+.win-row{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:6px;padding:8px 12px}
+.win-row small{display:block;color:var(--muted)}
+.win-radio{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:6px}
+.win-radio i{width:16px;height:16px;flex:none;border:2px solid var(--muted);border-radius:50%}
+.win-radio i.on{border:5px solid #0067c0}
+.win-button{align-self:flex-start;border:1px solid #c9d1da;border-radius:5px;padding:4px 18px}
+.win-menu{align-self:flex-start;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px;box-shadow:0 4px 14px rgba(22,32,43,.14)}
+.win-menu span{padding:2px 10px;border-radius:4px}
+.win-bar{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:14px;background:#e7eaef;border-radius:6px;padding:8px 12px}
 .smartscreen{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:16px}
 .smartscreen div{background:#0a5a9c;color:#fff;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .smartscreen .mark{outline:3px solid var(--hand);outline-offset:4px;border-radius:2px;text-decoration:underline}

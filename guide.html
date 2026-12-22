@@ -29,6 +29,8 @@
     <ul><li><a href="#before">ก่อนเริ่ม</a></li></ul>
     <b>ติดตั้ง</b>
     <ul>
+      <li><a href="#network">ตั้งเครือข่ายเป็น Private</a>
+        <ul><li><a href="#net-11">Windows 11</a></li><li><a href="#net-10">Windows 10</a></li></ul></li>
       <li><a href="#teacher">ติดตั้งเครื่องครู</a></li>
       <li><a href="#warning">คำเตือนของ Windows</a></li>
       <li><a href="#students">ติดตั้งเครื่องนักเรียน</a></li>
@@ -54,11 +56,77 @@
   <h2>ก่อนเริ่ม</h2>
   <ul>
     <li>Windows 10 หรือ 11 แบบ 64 บิต</li>
-    <li>เครื่องครูและเครื่องนักเรียนอยู่ในเครือข่ายเดียวกัน และตั้งเครือข่ายเป็น <b>Private</b> (Settings แล้วเลือก Network) ถ้าเป็น Public ไฟร์วอลล์จะบล็อก</li>
+    <li>เครื่องครูและเครื่องนักเรียนอยู่ในเครือข่ายเดียวกัน และตั้งเครือข่ายเป็น <b>Private</b> (<a href="#network">ดูวิธีตั้ง</a>)</li>
     <li>มีรหัสผู้ดูแลระบบ (Administrator)</li>
     <li>แฟลชไดรฟ์ 1 อัน</li>
     <li>บอกนักเรียนก่อนว่าครูดูหน้าจอและควบคุมเครื่องได้</li>
   </ul>
+</section>
+
+<section id="network">
+  <h2>ตั้งเครือข่ายเป็น Private</h2>
+  <p>ทำทั้งเครื่องครูและเครื่องนักเรียนทุกเครื่อง ถ้าเครือข่ายเป็น Public (สาธารณะ) ไฟร์วอลล์จะบล็อก เครื่องนักเรียนจะไม่ขึ้นในโปรแกรมครู</p>
+  <p>ไม่แน่ใจว่าใช้ Windows รุ่นไหน ให้กดปุ่ม <kbd>Windows</kbd> + <kbd>R</kbd> พิมพ์ <code>winver</code> แล้วกด Enter</p>
+
+  <h3 id="net-11">Windows 11</h3>
+  <ol>
+    <li>คลิกขวาที่ไอคอนเครือข่ายข้างนาฬิกา แล้วเลือก <b>การตั้งค่าเครือข่ายและอินเทอร์เน็ต</b> (Network and Internet settings)
+    <figure class="win" role="img" aria-label="ภาพจำลอง: คลิกขวาที่ไอคอนเครือข่าย แล้วเลือก การตั้งค่าเครือข่ายและอินเทอร์เน็ต">
+      <div class="win-title" aria-hidden="true">มุมขวาล่างของจอ</div>
+      <div class="win-body" aria-hidden="true">
+        <div class="win-menu"><span>วินิจฉัยปัญหาเครือข่าย</span><span class="mark">การตั้งค่าเครือข่ายและอินเทอร์เน็ต</span></div>
+        <div class="win-bar"><span class="mark">ไอคอน Wi-Fi หรือ LAN</span><span>เสียง</span><span>นาฬิกา</span></div>
+      </div>
+      <figcaption>ภาพจำลอง: คลิกขวาที่ไอคอนเครือข่าย แล้วเลือก การตั้งค่าเครือข่ายและอินเทอร์เน็ต</figcaption>
+    </figure></li>
+    <li>กด <b>คุณสมบัติ</b> (Properties) ของเครือข่ายที่เชื่อมต่ออยู่ หรือเลือก Wi-Fi แล้วกดชื่อเครือข่าย ถ้าใช้สาย LAN ให้เลือก อีเทอร์เน็ต (Ethernet)
+    <figure class="win" role="img" aria-label="ภาพจำลอง: กดแถบคุณสมบัติของเครือข่ายที่เชื่อมต่ออยู่ (ด้านบนของหน้า)">
+      <div class="win-title" aria-hidden="true">การตั้งค่า › เครือข่ายและอินเทอร์เน็ต</div>
+      <div class="win-body" aria-hidden="true">
+        <div class="win-row mark"><span><b>คุณสมบัติ Wi-Fi หรือ อีเทอร์เน็ต</b><small>เครือข่ายสาธารณะ เชื่อมต่อแล้ว</small></span><span>›</span></div>
+        <div class="win-row"><span>VPN</span><span>›</span></div>
+        <div class="win-row"><span>พร็อกซี</span><span>›</span></div>
+      </div>
+      <figcaption>ภาพจำลอง: กดแถบคุณสมบัติของเครือข่ายที่เชื่อมต่ออยู่ (ด้านบนของหน้า)</figcaption>
+    </figure></li>
+    <li>ที่ <b>ชนิดโปรไฟล์เครือข่าย</b> (Network profile type) เลือก <b>เครือข่ายส่วนตัว</b> (Private network) ระบบบันทึกให้ทันที
+    <figure class="win" role="img" aria-label="ภาพจำลอง: เลือก เครือข่ายส่วนตัว">
+      <div class="win-title" aria-hidden="true">เครือข่ายและอินเทอร์เน็ต › คุณสมบัติ</div>
+      <div class="win-body" aria-hidden="true">
+        <b>ชนิดโปรไฟล์เครือข่าย</b>
+        <div class="win-radio"><i></i>เครือข่ายสาธารณะ (แนะนำ)</div>
+        <div class="win-radio mark"><i class="on"></i>เครือข่ายส่วนตัว</div>
+      </div>
+      <figcaption>ภาพจำลอง: เลือก เครือข่ายส่วนตัว</figcaption>
+    </figure></li>
+  </ol>
+
+  <h3 id="net-10">Windows 10</h3>
+  <ol>
+    <li>คลิกขวาที่ไอคอนเครือข่ายข้างนาฬิกา แล้วเลือก <b>เปิดการตั้งค่าเครือข่ายและอินเทอร์เน็ต</b> (Open Network &amp; Internet settings)</li>
+    <li>ที่หน้า <b>สถานะ</b> (Status) กด <b>คุณสมบัติ</b> (Properties)
+    <figure class="win" role="img" aria-label="ภาพจำลอง: ที่หน้า สถานะ กดปุ่ม คุณสมบัติ ใต้ชื่อเครือข่าย">
+      <div class="win-title" aria-hidden="true">การตั้งค่า › เครือข่ายและอินเทอร์เน็ต › สถานะ</div>
+      <div class="win-body" aria-hidden="true">
+        <b>สถานะเครือข่าย</b>
+        <div class="win-row"><span><b>อีเทอร์เน็ต หรือ Wi-Fi</b><small>เครือข่ายสาธารณะ</small></span></div>
+        <span class="win-button mark">คุณสมบัติ</span>
+      </div>
+      <figcaption>ภาพจำลอง: ที่หน้า สถานะ กดปุ่ม คุณสมบัติ ใต้ชื่อเครือข่าย</figcaption>
+    </figure></li>
+    <li>ที่ <b>โปรไฟล์เครือข่าย</b> (Network profile) เลือก <b>ส่วนตัว</b> (Private)
+    <figure class="win" role="img" aria-label="ภาพจำลอง: เลือก ส่วนตัว">
+      <div class="win-title" aria-hidden="true">โปรไฟล์เครือข่าย</div>
+      <div class="win-body" aria-hidden="true">
+        <b>โปรไฟล์เครือข่าย</b>
+        <div class="win-radio"><i></i>สาธารณะ</div>
+        <div class="win-radio mark"><i class="on"></i>ส่วนตัว</div>
+      </div>
+      <figcaption>ภาพจำลอง: เลือก ส่วนตัว</figcaption>
+    </figure></li>
+  </ol>
+  <p>ถ้าไม่มีให้เลือก หรือกดไม่ได้ เครื่องอาจอยู่ในโดเมนของโรงเรียน (ใช้งานได้อยู่แล้ว) หรือผู้ดูแลระบบล็อกไว้ ให้ติดต่อผู้ดูแลระบบของโรงเรียน</p>
+  <p>ตั้งเป็น Private เฉพาะเครือข่ายของโรงเรียนหรือที่บ้านที่ไว้ใจได้ ไม่ใช่ Wi-Fi สาธารณะ</p>
 </section>
 
 <section id="teacher">
