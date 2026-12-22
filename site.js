@@ -100,6 +100,42 @@ function showContact() {
   section.hidden = false;
 }
 
+// The guide's contents list: marks where the reader is, and folds away on a phone.
+function startGuide() {
+  const contents = document.querySelector(".docnav");
+  if (!contents) return;
+  const links = [...contents.querySelectorAll("a")];
+  const targets = links.map(link => document.getElementById(link.hash.slice(1)));
+  const here = contents.querySelector("[data-here]");
+  const narrow = matchMedia("(max-width: 860px)");
+  const fold = () => { contents.open = !narrow.matches; };
+  narrow.addEventListener("change", fold);
+  fold();
+  links.forEach(link => link.addEventListener("click", () => {
+    if (narrow.matches) contents.open = false;
+  }));
+  const mark = () => {
+    // The last heading that has passed the top; at the very end, the last one.
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    let current = 0;
+    targets.forEach((target, index) => {
+      if (atEnd || target.getBoundingClientRect().top <= 140) current = index;
+    });
+    // Near the end a chosen heading cannot reach the top: keep it marked while it shows.
+    const chosen = links.findIndex(link => link.hash === location.hash);
+    if (atEnd && chosen >= 0 && targets[chosen].getBoundingClientRect().top >= 0) current = chosen;
+    links.forEach((link, index) => {
+      if (index === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+    here.textContent = links[current].textContent;
+  };
+  addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  mark();
+}
+
+startGuide();
 startLab();
 showContact();
 showLatestRelease();
