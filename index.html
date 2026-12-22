@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com">
+<title>KruControl โปรแกรมคุมห้องคอมพิวเตอร์สำหรับครู</title>
+<meta name="description" content="ดูจอนักเรียน ล็อกจอ สอนกดปุ่ม แจกไฟล์ และพาทำทีละขั้น จากเครื่องครูเครื่องเดียว ดาวน์โหลดฟรีสำหรับ Windows">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<header class="top">
+  <a class="brand" href="index.html"><img src="assets/icon.png" alt="" width="32" height="32">KruControl</a>
+  <nav aria-label="เมนูหลัก">
+    <a href="#features">ความสามารถ</a>
+    <a href="guide.html">คู่มือติดตั้ง</a>
+    <a href="#faq">คำถามที่พบบ่อย</a>
+    <a class="button small" href="#download">ดาวน์โหลด</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>เห็นทุกจอในห้องคอม<br>จากเครื่องครูเครื่องเดียว</h1>
+    <p class="lead">KruControl ให้ครูดูจอนักเรียน ล็อกจอ ส่งข้อความ และพาทำงานทีละขั้น ผ่านเครือข่ายในห้องเรียน ใช้ฟรี</p>
+    <div class="download" data-download>
+      <a class="button" data-link href="https://github.com/FIFTEEN012/krucontrol-releases/releases/latest">ดาวน์โหลดสำหรับ Windows</a>
+      <a class="quiet" href="guide.html">อ่านวิธีติดตั้ง</a>
+      <p class="meta" data-meta role="status">Windows 10 และ 11 แบบ 64 บิต</p>
+    </div>
+  </div>
+
+  <div class="lab wrap" id="lab" hidden>
+    <div class="lab-bar" role="toolbar" aria-label="ลองสั่งห้องจำลอง">
+      <button type="button" data-do="lock">ล็อกหน้าจอ</button>
+      <button type="button" data-do="message">ส่งข้อความ</button>
+      <button type="button" data-do="broadcast">ฉายจอครู</button>
+      <button type="button" data-do="reset">ปลดล็อก</button>
+      <p data-said role="status">ห้องจำลอง ลองกดปุ่มดู</p>
+    </div>
+    <ul class="seats" data-seats aria-label="เครื่องนักเรียนจำลอง 12 เครื่อง"></ul>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <h2>สิ่งที่ครูทำได้ระหว่างสอน</h2>
+
+    <article class="feature">
+      <div>
+        <h3>ดูทั้งห้องในหน้าเดียว</h3>
+        <p>เครื่องนักเรียนขึ้นเป็นการ์ดพร้อมภาพย่อ เครื่องที่ยกมือหรือเปิดเกมจะมีป้ายเตือน แบ่งเป็นห้องได้ และเลือกสั่งเฉพาะบางเครื่องก็ได้</p>
+        <ul>
+          <li>ล็อกจอและปลดล็อก ส่งข้อความ ฉายจอครู</li>
+          <li>ดูจอสดทีละเครื่อง และช่วยควบคุมเมาส์กับคีย์บอร์ด</li>
+          <li>เปิดเว็บหรือโปรแกรม รีสตาร์ต และปิดเครื่อง</li>
+        </ul>
+      </div>
+      <img src="assets/teacher-main.webp" width="1600" height="1100" loading="lazy" alt="หน้าห้องของ KruControl แสดงการ์ดเครื่องนักเรียน เครื่องหนึ่งถูกล็อก เครื่องหนึ่งยกมือ">
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>สอนกดปุ่ม ครูชี้ เด็กเห็น</h3>
+        <p>ครูคลิกปุ่มบนแป้นพิมพ์จำลอง จอนักเรียนทุกเครื่องขึ้นปุ่มเดียวกันพร้อมตำแหน่งบนคีย์บอร์ด ครูเห็นว่าใครกดได้แล้ว และใครยังหาไม่เจอ</p>
+      </div>
+      <img src="assets/student-keys.webp" width="1200" height="683" loading="lazy" alt="หน้าจอนักเรียนแสดงปุ่ม Ctrl กับ S และตำแหน่งบนคีย์บอร์ด">
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>ภารกิจในคาบ พาทำทีละขั้น</h3>
+        <p>ครูเขียนขั้นตอนของบทเรียน แล้วเปิดให้ทำทีละขั้น นักเรียนกด ทำเสร็จแล้ว หรือขอให้ครูช่วย ครูเห็นว่าเหลือกี่คนก่อนไปต่อ</p>
+      </div>
+      <div class="pair">
+        <img src="assets/teacher-lesson.webp" width="1600" height="1075" loading="lazy" alt="หน้าครูแสดงขั้นตอนบทเรียน มีนักเรียนทำเสร็จ 7 จาก 11 คน">
+        <img src="assets/student-mission.webp" width="680" height="884" loading="lazy" alt="แผงภารกิจบนจอนักเรียน">
+      </div>
+    </article>
+
+    <article class="feature">
+      <div>
+        <h3>แจกไฟล์และเก็บงาน</h3>
+        <p>ไฟล์ที่ครูส่งจะอยู่ในโฟลเดอร์ <b>จากครู</b> บนเครื่องนักเรียน งานที่นักเรียนวางไว้ในโฟลเดอร์ <b>ส่งครู</b> ครูกดเก็บกลับมาทั้งห้องได้ โปรแกรมเก็บเฉพาะโฟลเดอร์นั้น</p>
+      </div>
+      <img src="assets/student-hand.webp" width="640" height="272" loading="lazy" alt="หน้าต่างบนจอนักเรียนหลังกดยกมือขอความช่วยเหลือ">
+    </article>
+  </div>
+</section>
+
+<section class="wrap block">
+  <h2>เริ่มใช้ในสามขั้น</h2>
+  <ol class="steps">
+    <li><h3>ติดตั้งที่เครื่องครู</h3><p>ดาวน์โหลดแล้วดับเบิลคลิก Windows จะถามสิทธิ์ผู้ดูแลหนึ่งครั้ง</p></li>
+    <li><h3>สร้างชุดติดตั้งนักเรียน</h3><p>กด เพิ่มเครื่องนักเรียน ตั้งรหัสผ่าน แล้วบันทึกลงแฟลชไดรฟ์</p></li>
+    <li><h3>ติดตั้งที่เครื่องนักเรียน</h3><p>เปิด Setup.exe จากแฟลชไดรฟ์ เครื่องจะขึ้นในโปรแกรมครูเอง</p></li>
+  </ol>
+  <p><a href="guide.html">อ่านคู่มือแบบละเอียด</a></p>
+</section>
+
+<section class="band">
+  <div class="wrap open">
+    <div>
+      <h2>นักเรียนรู้ว่าครูกำลังดู</h2>
+      <p>เมื่อครูเปิดดูจอสดหรือควบคุมเครื่อง จอนักเรียนจะขึ้นข้อความบอก ส่วนภาพย่อในหน้าห้องอัปเดตอยู่ตลอด ครูจึงต้องบอกนักเรียนก่อนเริ่มใช้</p>
+      <img src="assets/student-watched.webp" width="706" height="120" loading="lazy" alt="ข้อความบนจอนักเรียนว่า ครูกำลังดูหน้าจอของคุณ">
+    </div>
+    <div>
+      <h2>ข้อมูลอยู่ในห้องเรียน</h2>
+      <p>ภาพหน้าจอ ไฟล์ และงานของนักเรียนวิ่งอยู่ในเครือข่ายของโรงเรียนเท่านั้น โปรแกรมไม่ส่งอะไรกลับไปหาผู้จัดทำ โปรแกรมครูต่อ GitHub เพื่อดูและดาวน์โหลดรุ่นใหม่เท่านั้น</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap block" id="faq">
+  <h2>คำถามที่พบบ่อย</h2>
+  <details><summary>ใช้ฟรีจริงไหม</summary><p>ฟรี ไม่มีการรับประกัน และผู้จัดทำไม่รับผิดชอบความเสียหายที่เกิดจากการใช้ โปรแกรมจะให้อ่านและยอมรับข้อตกลงนี้ตอนเปิดครั้งแรก</p></details>
+  <details><summary>ต้องใช้อินเทอร์เน็ตไหม</summary><p>ตอนสอนไม่ต้อง ใช้แค่เครือข่ายในห้อง (สาย LAN หรือ Wi-Fi วงเดียวกัน) ตอนติดตั้งเครื่องครู ถ้าเครื่องยังไม่มี WebView2 จะต้องต่อเน็ตเพื่อดาวน์โหลด</p></details>
+  <details><summary>ใช้กับคอมแบบไหนได้</summary><p>Windows 10 หรือ 11 แบบ 64 บิต ทั้งเครื่องครูและเครื่องนักเรียน ยังไม่รองรับ macOS, ChromeOS, มือถือ หรือแท็บเล็ต</p></details>
+  <details><summary>ทำไม Windows เตือนว่าไม่รู้จักผู้เผยแพร่</summary><p>ตัวติดตั้งยังไม่มีใบรับรองของผู้ผลิตซอฟต์แวร์ ซึ่งมีค่าใช้จ่ายรายปี ให้ดาวน์โหลดจากหน้านี้เท่านั้น แล้วทำตาม<a href="guide.html#warning">ขั้นตอนในคู่มือ</a></p></details>
+  <details><summary>พร้อมใช้ทั้งห้องแล้วหรือยัง</summary><p>ยังเป็นรุ่นทดลอง ในการทดสอบครั้งแรกมีเครื่องนักเรียนหนึ่งเครื่องรีสตาร์ตวนจนเข้า Windows ไม่ได้ และยังไม่ทราบสาเหตุ ให้ลองกับเครื่องสำรองที่ไม่มีข้อมูลสำคัญก่อน และสร้าง Restore Point ก่อนติดตั้ง</p></details>
+</section>
+
+<section class="wrap block" id="contact" hidden>
+  <h2>ติดต่อผู้จัดทำ</h2>
+  <p>ติดปัญหาหรืออยากแนะนำ <a data-contact></a></p>
+</section>
+
+<section class="band" id="download">
+  <div class="wrap get">
+    <h2>ดาวน์โหลด KruControl</h2>
+    <div class="download" data-download>
+      <a class="button" data-link href="https://github.com/FIFTEEN012/krucontrol-releases/releases/latest">ดาวน์โหลดสำหรับ Windows</a>
+      <p class="meta" data-meta role="status">Windows 10 และ 11 แบบ 64 บิต</p>
+    </div>
+    <p data-notes hidden></p>
+    <p><a href="https://github.com/FIFTEEN012/krucontrol-releases/releases">รุ่นก่อนหน้า</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p>KruControl โปรแกรมคุมห้องคอมพิวเตอร์</p>
+  <p><a href="guide.html">คู่มือติดตั้ง</a> <a href="fonts/OFL.txt">สัญญาอนุญาตฟอนต์</a></p>
+</footer>
+</body>
+</html>

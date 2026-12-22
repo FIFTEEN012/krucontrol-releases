@@ -1,0 +1,120 @@
+/* Colours and type are the Teacher Console's own (crates/teacher-console/ui/style.css). */
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:400;font-display:swap;src:url("fonts/IBMPlexSansThai-Regular.ttf")}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:600;font-display:swap;src:url("fonts/IBMPlexSansThai-SemiBold.ttf")}
+@font-face{font-family:"IBM Plex Sans Thai";font-weight:700;font-display:swap;src:url("fonts/IBMPlexSansThai-Bold.ttf")}
+:root{
+  --page:#f1f3f6;--surface:#fff;--ink:#16202b;--muted:#526071;--line:#dce1e7;
+  --accent:#0b6468;--accent-dark:#084a4d;--accent-soft:#e0f0f0;--hand:#ffc05e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"IBM Plex Sans Thai","Leelawadee UI","Noto Sans Thai",Tahoma,sans-serif;background:var(--page);color:var(--ink);font-size:17px;line-height:1.7}
+h1,h2,h3{line-height:1.35;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2rem,5.5vw,3.75rem)}
+h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:24px}
+h3{font-size:1.25rem;margin-bottom:8px}
+p+p{margin-top:12px}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent);text-underline-offset:3px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+code{font-family:Consolas,monospace;background:var(--accent-soft);padding:1px 6px;border-radius:4px;overflow-wrap:anywhere}
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:20px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;z-index:3;background:var(--surface);padding:8px 14px}
+
+.top{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:12px max(20px,calc((100% - 1080px)/2));background:var(--surface);border-bottom:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:1.2rem;color:var(--ink);text-decoration:none}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center}
+.top nav a:not(.button){color:var(--ink);text-decoration:none;padding-block:4px}
+.top nav a:not(.button):hover,.top nav a[aria-current]{color:var(--accent);text-decoration:underline}
+
+.button{display:inline-block;background:var(--accent);color:#fff;font-weight:600;font-size:1.1rem;text-decoration:none;padding:14px 28px;border-radius:10px}
+.button:hover{background:var(--accent-dark)}
+.button.small{font-size:.95rem;padding:6px 16px}
+.button:not([href]){background:var(--muted)}
+
+.hero{padding-block:64px 80px;background:var(--surface)}
+.lead{font-size:1.2rem;color:var(--muted);max-width:36em;margin-block:20px 32px}
+.download{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px}
+.meta{flex-basis:100%;color:var(--muted);font-size:.95rem;margin:0}
+
+/* The pretend lab: the one thing on the page a visitor can play with. */
+.lab{margin-top:56px}
+.lab-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.lab-bar button{font:inherit;font-weight:600;font-size:.95rem;background:var(--surface);color:var(--ink);border:1px solid #c9d1da;border-radius:8px;padding:6px 16px;cursor:pointer}
+.lab-bar button:hover{border-color:var(--accent)}
+.lab-bar button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.lab-bar p{margin:0 0 0 auto;color:var(--muted);font-size:.95rem}
+.seats{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;background:var(--page);padding:18px;border-radius:16px}
+.seat{font-size:.8rem;font-weight:600}
+.screen{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:var(--surface);border:2px solid var(--line);margin-bottom:4px}
+.screen i{position:absolute;left:24%;height:6%;border-radius:2px;background:var(--accent)}
+.screen i:nth-child(even){background:#2f6fb5}
+.screen::before{content:"";position:absolute;inset:0 0 auto;height:12%;background:#2b3a55}
+.screen b{position:absolute;inset:0;display:none;place-items:center;text-align:center;font-size:.75rem;line-height:1.4;padding:4px}
+.lab[data-state="lock"] .screen b,.lab[data-state="broadcast"] .screen b{display:grid}
+.lab[data-state="lock"] .screen b{background:var(--ink);color:var(--hand)}
+.lab[data-state="broadcast"] .screen b{background:var(--accent);color:#fff}
+.lab[data-state="message"] .screen b{display:grid;inset:18% 10% auto;background:var(--surface);color:var(--ink);border:2px solid var(--accent);border-radius:4px}
+.seat.hand .screen{border-color:#d98214}
+.seat span{display:flex;justify-content:space-between}
+.seat em{font-style:normal;background:var(--hand);border-radius:99px;padding:0 8px}
+
+.band{padding-block:72px;background:var(--page)}
+.block{padding-block:72px}
+
+.feature{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:40px;align-items:center;margin-top:56px}
+.feature:first-of-type{margin-top:0}
+.feature:nth-of-type(even)>div:first-child{order:2}
+.feature img{border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.feature ul{margin:14px 0 0 20px;color:var(--muted)}
+.pair{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:center}
+
+.steps{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-bottom:24px}
+.steps li{counter-increment:step;border-top:4px solid var(--accent);padding-top:16px}
+.steps h3::before{content:counter(step) ". "}
+
+.open{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.open img{margin-top:20px;max-width:420px;width:100%}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;margin-top:10px;max-width:760px}
+summary{cursor:pointer;font-weight:600;padding:14px 18px}
+details p{padding:0 18px 16px;color:var(--muted)}
+
+.get{text-align:center}
+.get .download{justify-content:center}
+.get [data-notes]{white-space:pre-line;max-width:36em;margin:20px auto 0}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:28px;color:var(--muted);font-size:.95rem}
+footer p{margin:0}
+footer a{margin-right:16px}
+
+.guide{max-width:760px;margin-inline:auto;padding:48px 20px}
+.guide section{margin-top:56px}
+.guide h3{margin-top:24px}
+.guide ol,.guide ul{padding-left:24px}
+.guide li{margin-bottom:10px}
+.guide li img{margin-top:12px;border:1px solid var(--line);border-radius:10px}
+.contents{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:16px}
+.caution{background:#fff1d9;border-left:5px solid #d98214;padding:14px 18px;margin-bottom:16px}
+.smartscreen{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:16px}
+.smartscreen div{background:#0a5a9c;color:#fff;border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.smartscreen .mark{outline:3px solid var(--hand);outline-offset:4px;border-radius:2px;text-decoration:underline}
+.smartscreen figcaption{grid-column:1/-1;color:var(--muted);font-size:.95rem}
+
+@media (max-width:860px){
+  .seats{grid-template-columns:repeat(4,1fr)}
+  .feature,.open{grid-template-columns:minmax(0,1fr)}
+  .feature:nth-of-type(even)>div:first-child{order:0}
+  .steps{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .top{position:static}
+  .top nav a:not(.button){font-size:.95rem}
+  .seats{grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
+  .pair,.smartscreen{grid-template-columns:minmax(0,1fr)}
+  .lab-bar p{margin-left:0;flex-basis:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
