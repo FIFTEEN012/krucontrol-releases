@@ -1,5 +1,5 @@
 // Where teachers can reach the maker, as { text, url }. Hidden while null.
-const CONTACT = null;
+const CONTACT = { text: "ทัก Facebook ของผู้จัดทำ", url: "https://www.facebook.com/chinnawat.boonlok" };
 
 const REPOSITORY = "FIFTEEN012/krucontrol-releases";
 const NEEDS = "Windows 10 และ 11 แบบ 64 บิต";
